@@ -120,9 +120,9 @@ const Contact = () => {
             <br />
             <TextField
               required
-              name="email" 
+              name="email"
               onChange={handleChange}
-              id="outlined-required"
+              id="outlined-email"
               label="Email"
               placeholder="Enter your email"
               variant="outlined"
@@ -130,21 +130,21 @@ const Contact = () => {
             <br />
             <TextField
               required
-              name="message" 
+              name="message"
               onChange={handleChange}
               id="outlined-multiline-static"
               label="Message"
               multiline
-              rows={4} 
+              rows={4}
               placeholder="Write your message"
               variant="outlined"
             />
             <br />
-            <Button 
+            <Button
               variant="contained"
               color="Secondary"
               className={classes.button}
-              endIcon={<SendOutlined />} 
+              endIcon={<SendOutlined />}
               type="submit"
             >
               Send
@@ -152,7 +152,7 @@ const Contact = () => {
           </Box>
         </form>
       </Box>
-      <Footer /> 
+      <Footer />
     </div>
   );
 };

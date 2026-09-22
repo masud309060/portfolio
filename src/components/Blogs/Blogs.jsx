@@ -36,7 +36,7 @@ const Blogs = () => {
       <Navbar />
       <Typography variant="h4" className={classes.headline}>Blogs</Typography>
       <Box className={classes.blogContainer}>
-        { blogs.map(item => <BlogItem blog={item} /> )}
+        { blogs.map((item, i) => <BlogItem blog={item} key={i} />) }
       </Box>
       <Footer /> 
     </Box>

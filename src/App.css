@@ -1,12 +1,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Courgette&display=swap');
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  background: url("./images/coffee-apple.jpg") no-repeat center center fixed;
-  -webkit-background: cover;
-  -moz-background: cover;
-  -o-background: cover;
-  background: cover;
-  background-size: 100% 100%;
+  background-image: url("/images/coffee-apple.jpg");
+  background-attachment: fixed;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100vh;
 }
 
 /* font-family: 'Courgette', cursive; */
