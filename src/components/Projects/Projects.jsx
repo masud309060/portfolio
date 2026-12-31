@@ -1,48 +1,42 @@
-import { Box, makeStyles, Typography } from "@material-ui/core";
-import React from "react";
-import Navbar from "../Navbar/Navbar";
-import Footer from "../Footer/Footer";
-import { projects } from "../../data.json";
-import ProjectItem from "./ProjectItem";
-
-const useStyles = makeStyles({
-  rootContainer: {
-    display: "flex",
-    flexDirection: "column",
-    marginTop: "4rem",
-    alignItems: "center",
-  },
-  headline: {
-    color: "tan",
-    borderBottom: "2px solid tan",
-    minWidth: "300px",
-    textAlign: "center",
-    margin: "1rem 0",
-  },
-  projects: {
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    maxWidth: "1200px",
-    width: "100%",
-  },
-});
+import React from 'react';
+import { Box, Container, Grid, Stack, Typography } from '@mui/material';
+import { projects } from '../../data.json';
+import ProjectItem from './ProjectItem';
 
 const Projects = () => {
-  const classes = useStyles();
-
   return (
-    <Box className={classes.rootContainer}>
-      <Navbar />
-      <Typography className={classes.headline} variant="h4">
-        My Projects
-      </Typography>
-      <Box component="div" className={classes.projects}>
-        {projects.map((item, key) => (
-          <ProjectItem project={item} key={key} />
-        ))}
-      </Box>
-      <Footer />
+    <Box
+      id="projects"
+      sx={{
+        py: { xs: 8, md: 10 },
+        borderTop: '1px solid',
+        borderColor: 'divider',
+      }}
+    >
+      <Container maxWidth="lg">
+        <Stack spacing={1.5} sx={{ mb: 5 }}>
+          <Typography
+            variant="overline"
+            sx={{ color: 'primary.light', fontWeight: 700, letterSpacing: 1.5 }}
+          >
+            Selected Work
+          </Typography>
+          <Typography variant="h3" sx={{ fontSize: { xs: '1.85rem', md: '2.35rem' } }}>
+            Featured Projects
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 620 }}>
+            A curated collection of full-stack web applications and responsive interfaces.
+          </Typography>
+        </Stack>
+
+        <Grid container spacing={3}>
+          {projects.map((item) => (
+            <Grid item xs={12} sm={6} md={4} key={item.name}>
+              <ProjectItem project={item} />
+            </Grid>
+          ))}
+        </Grid>
+      </Container>
     </Box>
   );
 };

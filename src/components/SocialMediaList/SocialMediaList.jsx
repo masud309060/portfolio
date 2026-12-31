@@ -1,40 +1,69 @@
-import { Box, Link, makeStyles } from "@material-ui/core";
-import { Facebook, GitHub, LinkedIn, Twitter } from "@material-ui/icons";
-import React from "react";
+import React from 'react';
+import { IconButton, Stack, Tooltip } from '@mui/material';
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import CodeIcon from '@mui/icons-material/Code';
+import TerminalIcon from '@mui/icons-material/Terminal';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 
-
-const useStyles = makeStyles({
-  socialMedia: {
-    fontSize: "2.25rem",
-    color: "tomato",
-    margin: "10px",
-    transition: "1s",
-    "&:hover": {
-      transform: "rotate(360deg)"
-    }
+export const socialLinks = [
+  {
+    name: 'GitHub',
+    url: 'https://github.com/masud309060',
+    icon: <GitHubIcon fontSize="small" />,
   },
-});
+  {
+    name: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/masud309060/',
+    icon: <LinkedInIcon fontSize="small" />,
+  },
+  {
+    name: 'Codeforces',
+    url: 'https://codeforces.com/profile/masud309060',
+    icon: <EmojiEventsIcon fontSize="small" />,
+  },
+  {
+    name: 'CodeChef',
+    url: 'https://www.codechef.com/practice',
+    icon: <CodeIcon fontSize="small" />,
+  },
+  {
+    name: 'HackerRank',
+    url: 'https://www.hackerrank.com/profile/masud309060',
+    icon: <TerminalIcon fontSize="small" />,
+  },
+];
 
 const SocialMediaList = () => {
-  const classes = useStyles();
-
   return (
-    <div>
-      <Box style={{ height: "70px", alignItems: "center" }}>
-        <Link href="https://www.linkedin.com/in/masud309060/" target="_blank">
-          <LinkedIn className={classes.socialMedia} />
-        </Link>
-        <Link href="https://github.com/masud309060" target="_blank">
-          <GitHub className={classes.socialMedia} />
-        </Link>
-        <Link href="https://www.facebook.com/masud309060/" target="_blank">
-          <Facebook className={classes.socialMedia} />
-        </Link>
-        <Link href="https://twitter.com/masud309060" target="_blank">
-          <Twitter className={classes.socialMedia} />
-        </Link>
-      </Box>
-    </div>
+    <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+      {socialLinks.map((item) => (
+        <Tooltip key={item.name} title={item.name} arrow>
+          <IconButton
+            component="a"
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.name}
+            sx={{
+              color: 'text.secondary',
+              bgcolor: 'rgba(255, 255, 255, 0.04)',
+              border: '1px solid',
+              borderColor: 'divider',
+              transition: 'all 0.2s ease',
+              '&:hover': {
+                color: 'primary.light',
+                borderColor: 'primary.main',
+                bgcolor: 'rgba(99, 102, 241, 0.12)',
+                transform: 'translateY(-2px)',
+              },
+            }}
+          >
+            {item.icon}
+          </IconButton>
+        </Tooltip>
+      ))}
+    </Stack>
   );
 };
 
