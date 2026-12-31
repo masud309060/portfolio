@@ -19,18 +19,10 @@ import CheckIcon from '@mui/icons-material/Check';
 import avatar from '../../assets/images/linkedin_image.png';
 import SocialMediaList from '../SocialMediaList/SocialMediaList';
 import useTypewriter from '../../hooks/useTypewriter';
-
-const ROLES = [
-  'Senior Software Engineer',
-  'Full-Stack SaaS Developer',
-  'React & Next.js Specialist',
-  'Node.js & PostgreSQL Engineer',
-];
-
-const EMAIL = 'masud309060@gmail.com';
+import { PROFILE_CONSTANTS } from '../../config/constants';
 
 const Header = () => {
-  const typedRole = useTypewriter(ROLES);
+  const typedRole = useTypewriter(PROFILE_CONSTANTS.roles);
   const [spotlight, setSpotlight] = useState({ x: 50, y: 25, active: false });
   const [copied, setCopied] = useState(false);
 
@@ -43,7 +35,7 @@ const Header = () => {
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(PROFILE_CONSTANTS.email);
       setCopied(true);
     } catch {
       // Fallback ignored if clipboard permission is unavailable
@@ -102,7 +94,7 @@ const Header = () => {
                         <ContentCopyIcon sx={{ fontSize: '14px !important' }} />
                       )
                     }
-                    label={copied ? 'Copied!' : EMAIL}
+                    label={copied ? 'Copied!' : PROFILE_CONSTANTS.email}
                     variant="outlined"
                     sx={{
                       borderColor: 'divider',
@@ -194,7 +186,7 @@ const Header = () => {
                   View Projects
                 </Button>
                 <Button
-                  href="/resume.pdf"
+                  href={PROFILE_CONSTANTS.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="outlined"

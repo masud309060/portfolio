@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import {
   Alert,
@@ -14,6 +14,7 @@ import {
 } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import SocialMediaList from '../SocialMediaList/SocialMediaList';
+import { EMAILJS_CONFIG } from '../../config/constants';
 
 const Contact = () => {
   const formRef = useRef(null);
@@ -37,10 +38,10 @@ const Contact = () => {
 
     try {
       await emailjs.sendForm(
-        'gmail',
-        'portfolio_4zv58',
+        EMAILJS_CONFIG.serviceId,
+        EMAILJS_CONFIG.templateId,
         formRef.current,
-        'user_ot55pUKAbTXH7WSVQNAA1'
+        { publicKey: EMAILJS_CONFIG.publicKey }
       );
       setStatus({ type: 'success', message: 'Message sent successfully! I will get back to you soon.' });
       setFormData({ name: '', email: '', message: '' });

@@ -5,31 +5,32 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import CodeIcon from '@mui/icons-material/Code';
 import TerminalIcon from '@mui/icons-material/Terminal';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import { SOCIAL_URLS } from '../../config/constants';
 
 export const socialLinks = [
   {
     name: 'GitHub',
-    url: 'https://github.com/masud309060',
+    url: SOCIAL_URLS.github,
     icon: <GitHubIcon fontSize="small" />,
   },
   {
     name: 'LinkedIn',
-    url: 'https://www.linkedin.com/in/masud309060/',
+    url: SOCIAL_URLS.linkedin,
     icon: <LinkedInIcon fontSize="small" />,
   },
   {
     name: 'Codeforces',
-    url: 'https://codeforces.com/profile/masud309060',
+    url: SOCIAL_URLS.codeforces,
     icon: <EmojiEventsIcon fontSize="small" />,
   },
   {
     name: 'CodeChef',
-    url: 'https://www.codechef.com/practice',
+    url: SOCIAL_URLS.codechef,
     icon: <CodeIcon fontSize="small" />,
   },
   {
     name: 'HackerRank',
-    url: 'https://www.hackerrank.com/profile/masud309060',
+    url: SOCIAL_URLS.hackerrank,
     icon: <TerminalIcon fontSize="small" />,
   },
 ];

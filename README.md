@@ -15,7 +15,7 @@ I'm a **Senior Software Engineer** based in Dhaka, Bangladesh, specializing in b
 - **LinkedIn:** [linkedin.com/in/masud309060](https://www.linkedin.com/in/masud309060/)
 - **Codeforces:** [codeforces.com/profile/masud309060](https://codeforces.com/profile/masud309060)
 - **HackerRank:** [hackerrank.com/profile/masud309060](https://www.hackerrank.com/profile/masud309060)
-- **CodeChef:** [codechef.com/practice](https://www.codechef.com/practice)
+- **CodeChef:** [codechef.com/users/masud309060](https://www.codechef.com/users/masud309060)
 - **Email:** masud309060@gmail.com
 
 ---

@@ -15,13 +15,14 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import CodeIcon from '@mui/icons-material/Code';
 import TerminalIcon from '@mui/icons-material/Terminal';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import { PROFILE_CONSTANTS, SOCIAL_URLS } from '../../config/constants';
 
 const CodingProfiles = () => {
   const [cfStats, setCfStats] = useState(null);
 
   useEffect(() => {
     let active = true;
-    fetch('https://codeforces.com/api/user.info?handles=masud309060')
+    fetch(`https://codeforces.com/api/user.info?handles=${PROFILE_CONSTANTS.codeforcesHandle}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (active && data?.status === 'OK' && data.result?.[0]) {
@@ -39,8 +40,8 @@ const CodingProfiles = () => {
   const profiles = [
     {
       platform: 'Codeforces',
-      handle: 'masud309060',
-      url: 'https://codeforces.com/profile/masud309060',
+      handle: PROFILE_CONSTANTS.codeforcesHandle,
+      url: SOCIAL_URLS.codeforces,
       icon: <EmojiEventsIcon sx={{ color: '#f59e0b' }} />,
       badge: cfStats?.rank ? `${cfStats.rank} (${cfStats.rating ?? 'unrated'})` : 'Algorithmic Contests',
       description: cfStats?.maxRating
@@ -50,15 +51,15 @@ const CodingProfiles = () => {
     {
       platform: 'HackerRank',
       handle: 'masud309060',
-      url: 'https://www.hackerrank.com/profile/masud309060',
+      url: SOCIAL_URLS.hackerrank,
       icon: <TerminalIcon sx={{ color: '#10b981' }} />,
       badge: 'Problem Solving',
       description: 'Core problem solving, JavaScript, SQL, and interview preparation tracks.',
     },
     {
       platform: 'CodeChef',
-      handle: 'Practice & Contests',
-      url: 'https://www.codechef.com/practice',
+      handle: 'masud309060',
+      url: SOCIAL_URLS.codechef,
       icon: <CodeIcon sx={{ color: '#fb923c' }} />,
       badge: 'Competitive Coding',
       description: 'Regular practice on arrays, greedy algorithms, math, and implementation.',
@@ -66,7 +67,7 @@ const CodingProfiles = () => {
     {
       platform: 'GitHub',
       handle: '@masud309060',
-      url: 'https://github.com/masud309060',
+      url: SOCIAL_URLS.github,
       icon: <GitHubIcon sx={{ color: '#e4e4e7' }} />,
       badge: 'Open Source & Repos',
       description: 'Full-stack MERN applications, UI experiments, and coding solutions.',
