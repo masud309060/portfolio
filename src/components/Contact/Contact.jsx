@@ -81,12 +81,12 @@ const Contact = () => {
                 Get In Touch
               </Typography>
               <Typography variant="h3" sx={{ fontSize: { xs: '1.85rem', md: '2.35rem' } }}>
-                Let&apos;s work together.
+                Get in touch.
               </Typography>
               <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                I&apos;m open to full-stack developer roles, freelance projects, and technical
-                collaborations. Drop a message or connect with me on any of my coding or social
-                profiles.
+                Feel free to reach out for technical discussions, knowledge sharing, or
+                professional inquiries. You can send a message here or connect via my social and
+                coding profiles.
               </Typography>
               <Box sx={{ pt: 1 }}>
                 <SocialMediaList />
@@ -131,7 +131,7 @@ const Contact = () => {
                       rows={4}
                       name="message"
                       label="Message"
-                      placeholder="Tell me about your project or opportunity..."
+                      placeholder="Write your message..."
                       value={formData.message}
                       onChange={handleChange}
                     />
