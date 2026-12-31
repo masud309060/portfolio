@@ -3,7 +3,6 @@ import {
   Box,
   Button,
   Card,
-  CardActionArea,
   CardActions,
   CardContent,
   CardMedia,
@@ -32,16 +31,13 @@ const ProjectItem = ({ project, onSelect }) => {
         },
       }}
     >
-      <CardActionArea
+      <Box
         onClick={() => onSelect(project)}
         sx={{
+          cursor: 'pointer',
           flexGrow: 1,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'stretch',
-          '& .MuiCardActionArea-focusHighlight': {
-            opacity: 0,
-          },
         }}
       >
         <Box sx={{ overflow: 'hidden', borderBottom: '1px solid', borderColor: 'divider' }}>
@@ -85,7 +81,7 @@ const ProjectItem = ({ project, onSelect }) => {
             ))}
           </Box>
         </CardContent>
-      </CardActionArea>
+      </Box>
 
       <CardActions sx={{ px: 3, pb: 2.5, pt: 0, gap: 1 }}>
         <Button
