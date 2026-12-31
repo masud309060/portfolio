@@ -1,12 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Courgette&display=swap');
-
-body {
-  background: url("./images/coffee-apple.jpg") no-repeat center center fixed;
-  -webkit-background: cover;
-  -moz-background: cover;
-  -o-background: cover;
-  background: cover;
-  background-size: 100% 100%;
+html {
+  scroll-behavior: smooth;
 }
 
-/* font-family: 'Courgette', cursive; */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #09090b;
+  color: #f4f4f5;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}

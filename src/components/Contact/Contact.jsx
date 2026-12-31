@@ -1,0 +1,153 @@
+import React, { useRef, useState } from 'react';
+import emailjs from '@emailjs/browser';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Container,
+  Grid,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import SendIcon from '@mui/icons-material/Send';
+import SocialMediaList from '../SocialMediaList/SocialMediaList';
+
+const Contact = () => {
+  const formRef = useRef(null);
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState({ type: '', message: '' });
+  const [sending, setSending] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setStatus({ type: 'error', message: 'Please fill in your name, email, and message.' });
+      return;
+    }
+
+    setSending(true);
+    setStatus({ type: '', message: '' });
+
+    try {
+      await emailjs.sendForm(
+        'gmail',
+        'portfolio_4zv58',
+        formRef.current,
+        'user_ot55pUKAbTXH7WSVQNAA1'
+      );
+      setStatus({ type: 'success', message: 'Message sent successfully! I will get back to you soon.' });
+      setFormData({ name: '', email: '', message: '' });
+      formRef.current.reset();
+    } catch (error) {
+      setStatus({
+        type: 'error',
+        message: 'Could not send message right now. Please reach out via LinkedIn or GitHub.',
+      });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <Box
+      id="contact"
+      sx={{
+        py: { xs: 8, md: 10 },
+        borderTop: '1px solid',
+        borderColor: 'divider',
+      }}
+    >
+      <Container maxWidth="lg">
+        <Grid container spacing={5} alignItems="center">
+          <Grid item xs={12} md={5}>
+            <Stack spacing={2.5}>
+              <Typography
+                variant="overline"
+                sx={{ color: 'primary.light', fontWeight: 700, letterSpacing: 1.5 }}
+              >
+                Get In Touch
+              </Typography>
+              <Typography variant="h3" sx={{ fontSize: { xs: '1.85rem', md: '2.35rem' } }}>
+                Let&apos;s work together.
+              </Typography>
+              <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                I&apos;m open to full-stack developer roles, freelance projects, and technical
+                collaborations. Drop a message or connect with me on any of my coding or social
+                profiles.
+              </Typography>
+              <Box sx={{ pt: 1 }}>
+                <SocialMediaList />
+              </Box>
+            </Stack>
+          </Grid>
+
+          <Grid item xs={12} md={7}>
+            <Card>
+              <CardContent sx={{ p: { xs: 3, md: 4 } }}>
+                <Box component="form" ref={formRef} onSubmit={handleSubmit} noValidate>
+                  <Stack spacing={2.5}>
+                    {status.message && (
+                      <Alert severity={status.type} variant="outlined">
+                        {status.message}
+                      </Alert>
+                    )}
+
+                    <TextField
+                      required
+                      fullWidth
+                      name="name"
+                      label="Name"
+                      placeholder="Your name"
+                      value={formData.name}
+                      onChange={handleChange}
+                    />
+                    <TextField
+                      required
+                      fullWidth
+                      type="email"
+                      name="email"
+                      label="Email"
+                      placeholder="you@example.com"
+                      value={formData.email}
+                      onChange={handleChange}
+                    />
+                    <TextField
+                      required
+                      fullWidth
+                      multiline
+                      rows={4}
+                      name="message"
+                      label="Message"
+                      placeholder="Tell me about your project or opportunity..."
+                      value={formData.message}
+                      onChange={handleChange}
+                    />
+
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      size="large"
+                      disabled={sending}
+                      endIcon={<SendIcon />}
+                    >
+                      {sending ? 'Sending...' : 'Send Message'}
+                    </Button>
+                  </Stack>
+                </Box>
+              </CardContent>
+            </Card>
+          </Grid>
+        </Grid>
+      </Container>
+    </Box>
+  );
+};
+
+export default Contact;
