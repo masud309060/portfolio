@@ -39,9 +39,8 @@ const SocialMediaList = () => {
     <Stack
       direction="row"
       spacing={1.25}
-      flexWrap="wrap"
       useFlexGap
-      sx={{ justifyContent: { xs: 'center', md: 'flex-start' } }}
+      sx={{ flexWrap: 'wrap', justifyContent: { xs: 'center', md: 'flex-start' } }}
     >
       {socialLinks.map((item) => (
         <Tooltip key={item.name} title={item.name} arrow>

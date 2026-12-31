@@ -130,7 +130,7 @@ const Experience = () => {
                       {exp.summary}
                     </Typography>
 
-                    <Stack direction="row" flexWrap="wrap" gap={0.75}>
+                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
                       {exp.skills.map((skill) => (
                         <Chip
                           key={skill}
@@ -144,7 +144,7 @@ const Experience = () => {
                           }}
                         />
                       ))}
-                    </Stack>
+                    </Box>
                   </CardContent>
                 </Card>
               ))}

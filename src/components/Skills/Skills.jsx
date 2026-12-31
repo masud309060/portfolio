@@ -65,7 +65,7 @@ const Skills = () => {
                   <Typography variant="h6" gutterBottom sx={{ mb: 2 }}>
                     {group.title}
                   </Typography>
-                  <Stack direction="row" flexWrap="wrap" gap={1}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
                     {group.items.map((skill) => (
                       <Chip
                         key={skill}
@@ -81,7 +81,7 @@ const Skills = () => {
                         }}
                       />
                     ))}
-                  </Stack>
+                  </Box>
                 </CardContent>
               </Card>
             </Grid>

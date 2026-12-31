@@ -7,7 +7,6 @@ import {
   CardContent,
   CardMedia,
   Chip,
-  Stack,
   Typography,
 } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
@@ -53,7 +52,7 @@ const ProjectItem = ({ project }) => {
         >
           {project.description}
         </Typography>
-        <Stack direction="row" flexWrap="wrap" gap={0.75}>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
           {project.technology.map((tech) => (
             <Chip
               key={tech}
@@ -67,7 +66,7 @@ const ProjectItem = ({ project }) => {
               }}
             />
           ))}
-        </Stack>
+        </Box>
       </CardContent>
 
       <CardActions sx={{ px: 3, pb: 2.5, pt: 0, gap: 1 }}>
