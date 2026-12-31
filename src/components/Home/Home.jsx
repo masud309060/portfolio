@@ -1,15 +1,35 @@
 import React from 'react';
-import Header from '../Header/Header';
+import { Box } from '@mui/material';
 import Navbar from '../Navbar/Navbar';
-import ParticleBackground from '../ParticleBackground/ParticleBackground';
+import Header from '../Header/Header';
+import About from '../About/About';
+import CodingProfiles from '../CodingProfiles/CodingProfiles';
+import Projects from '../Projects/Projects';
+import Skills from '../Skills/Skills';
+import Contact from '../Contact/Contact';
+import Footer from '../Footer/Footer';
 
 const Home = () => {
   return (
-    <>
-      <ParticleBackground />
+    <Box
+      sx={{
+        minHeight: '100vh',
+        bgcolor: 'background.default',
+        color: 'text.primary',
+        position: 'relative',
+      }}
+    >
       <Navbar />
-      <Header />
-    </>
+      <Box component="main">
+        <Header />
+        <About />
+        <CodingProfiles />
+        <Projects />
+        <Skills />
+        <Contact />
+      </Box>
+      <Footer />
+    </Box>
   );
 };
 

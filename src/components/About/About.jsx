@@ -1,54 +1,99 @@
-import { Box, makeStyles, Typography } from "@material-ui/core";
-import React from "react";
-import Navbar from "../Navbar/Navbar";
-import Footer from "../Footer/Footer";
-import Profile from "../Profile/Profile";
-import Skills from "../Skills/Skills";
+import React from 'react';
+import { Box, Card, CardContent, Container, Grid, Stack, Typography } from '@mui/material';
+import LayersIcon from '@mui/icons-material/Layers';
+import SpeedIcon from '@mui/icons-material/Speed';
+import PsychologyIcon from '@mui/icons-material/Psychology';
 
-const useStyles = makeStyles({
-  headline: {
-    fontSize: "2.5rem",
-    color: "tan",
-    borderBottom: "1px solid tan",
-    width: '100%',
-    marginBottom: "1rem",
-    marginTop: "4.2rem",
+const highlights = [
+  {
+    icon: <LayersIcon color="primary" />,
+    title: 'Full-Stack Architecture',
+    description:
+      'End-to-end web apps using React, Redux, Node.js, Express, MongoDB, and Firebase with clean state management.',
   },
-
-  typedContainer: {
-    display: "flex",
-    flexDirection: 'column',
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: "100vh",
-    maxWidth: "700px",
-    width: "95%",
-    margin: "auto auto",
-    textAlign: "center",
-    zIndex: 1,
+  {
+    icon: <PsychologyIcon color="secondary" />,
+    title: 'Algorithmic Mindset',
+    description:
+      'Active competitive programmer on Codeforces, CodeChef, and HackerRank—focused on clean complexity and edge cases.',
   },
-  description: {
-    color: "#ccc",
-    fontSize: "1.1rem",
-    textAlign: "center",
+  {
+    icon: <SpeedIcon sx={{ color: '#38bdf8' }} />,
+    title: 'Modern UI Engineering',
+    description:
+      'Responsive, accessible interfaces built with Material UI, semantic HTML, and performance-conscious components.',
   },
-});
+];
 
 const About = () => {
-  const classes = useStyles();
   return (
-    <>
-      <Navbar></Navbar>
-      <Box className={classes.typedContainer}>
-        <Typography className={classes.headline}>About Me</Typography>
-        <Profile />
-        <Typography className={classes.description}>
-        To maintain a full time job working as a Web Developer to develop, maintain, design software. I am a passionate, enthusiastic and competent Web Developer who, over the years, has built up a diverse range of skills, qualities and attributes that guarantee I will perform highly in this web development sector. I have always been interested in programming and making awesome website projects. So, I choose that field of study and my profession. 
-        </Typography>
-        <Skills />
-      </Box>
-      <Footer />
-    </>
+    <Box
+      id="about"
+      sx={{
+        py: { xs: 8, md: 10 },
+        borderTop: '1px solid',
+        borderColor: 'divider',
+      }}
+    >
+      <Container maxWidth="lg">
+        <Stack spacing={1.5} sx={{ mb: 5, maxWidth: 720 }}>
+          <Typography
+            variant="overline"
+            sx={{ color: 'primary.light', fontWeight: 700, letterSpacing: 1.5 }}
+          >
+            About Me
+          </Typography>
+          <Typography variant="h3" sx={{ fontSize: { xs: '1.85rem', md: '2.35rem' } }}>
+            Building reliable web products with strong problem-solving fundamentals.
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.75 }}>
+            I&apos;m a full-stack web developer passionate about designing and shipping responsive,
+            user-friendly software. Combining hands-on MERN stack experience with regular
+            competitive programming helps me write maintainable, efficient code from UI to database.
+          </Typography>
+        </Stack>
+
+        <Grid container spacing={3}>
+          {highlights.map((item) => (
+            <Grid item xs={12} md={4} key={item.title}>
+              <Card
+                sx={{
+                  height: '100%',
+                  transition: 'border-color 0.2s ease, transform 0.2s ease',
+                  '&:hover': {
+                    borderColor: 'rgba(99, 102, 241, 0.45)',
+                    transform: 'translateY(-3px)',
+                  },
+                }}
+              >
+                <CardContent sx={{ p: 3 }}>
+                  <Box
+                    sx={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 2.5,
+                      bgcolor: 'rgba(255, 255, 255, 0.04)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      mb: 2,
+                    }}
+                  >
+                    {item.icon}
+                  </Box>
+                  <Typography variant="h6" gutterBottom>
+                    {item.title}
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.65 }}>
+                    {item.description}
+                  </Typography>
+                </CardContent>
+              </Card>
+            </Grid>
+          ))}
+        </Grid>
+      </Container>
+    </Box>
   );
 };
 
