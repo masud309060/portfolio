@@ -28,19 +28,23 @@ import WorkspacePremiumIcon from '@mui/icons-material/WorkspacePremium';
 import LayersIcon from '@mui/icons-material/Layers';
 import MailIcon from '@mui/icons-material/Mail';
 import SocialMediaList from '../SocialMediaList/SocialMediaList';
+import useActiveSection from '../../hooks/useActiveSection';
 
 const navItems = [
-  { label: 'About', href: '#about', icon: <PersonIcon fontSize="small" /> },
-  { label: 'Experience', href: '#experience', icon: <WorkIcon fontSize="small" /> },
-  { label: 'Coding', href: '#coding', icon: <TerminalIcon fontSize="small" /> },
-  { label: 'Projects', href: '#projects', icon: <AppsIcon fontSize="small" /> },
-  { label: 'Achievements', href: '#achievements', icon: <WorkspacePremiumIcon fontSize="small" /> },
-  { label: 'Skills', href: '#skills', icon: <LayersIcon fontSize="small" /> },
-  { label: 'Contact', href: '#contact', icon: <MailIcon fontSize="small" /> },
+  { id: 'about', label: 'About', href: '#about', icon: <PersonIcon fontSize="small" /> },
+  { id: 'experience', label: 'Experience', href: '#experience', icon: <WorkIcon fontSize="small" /> },
+  { id: 'coding', label: 'Coding', href: '#coding', icon: <TerminalIcon fontSize="small" /> },
+  { id: 'projects', label: 'Projects', href: '#projects', icon: <AppsIcon fontSize="small" /> },
+  { id: 'achievements', label: 'Achievements', href: '#achievements', icon: <WorkspacePremiumIcon fontSize="small" /> },
+  { id: 'skills', label: 'Skills', href: '#skills', icon: <LayersIcon fontSize="small" /> },
+  { id: 'contact', label: 'Contact', href: '#contact', icon: <MailIcon fontSize="small" /> },
 ];
+
+const SECTION_IDS = ['home', ...navItems.map((item) => item.id)];
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const activeSection = useActiveSection(SECTION_IDS);
 
   const handleToggle = () => setMobileOpen((prev) => !prev);
 
@@ -88,19 +92,23 @@ const Navbar = () => {
               spacing={1}
               sx={{ alignItems: 'center', display: { xs: 'none', md: 'flex' } }}
             >
-              {navItems.map((item) => (
-                <Button
-                  key={item.label}
-                  href={item.href}
-                  color="inherit"
-                  sx={{
-                    color: 'text.secondary',
-                    '&:hover': { color: 'text.primary', bgcolor: 'rgba(255,255,255,0.05)' },
-                  }}
-                >
-                  {item.label}
-                </Button>
-              ))}
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <Button
+                    key={item.label}
+                    href={item.href}
+                    color="inherit"
+                    sx={{
+                      color: isActive ? 'primary.light' : 'text.secondary',
+                      bgcolor: isActive ? 'rgba(99, 102, 241, 0.12)' : 'transparent',
+                      '&:hover': { color: 'text.primary', bgcolor: 'rgba(255,255,255,0.05)' },
+                    }}
+                  >
+                    {item.label}
+                  </Button>
+                );
+              })}
               <Button
                 href="/resume.pdf"
                 target="_blank"
@@ -202,33 +210,39 @@ const Navbar = () => {
         <Divider />
 
         <List sx={{ px: 1.5, py: 2, flexGrow: 1 }}>
-          {navItems.map((item) => (
-            <ListItem key={item.label} disablePadding sx={{ mb: 0.5 }}>
-              <ListItemButton
-                component="a"
-                href={item.href}
-                onClick={handleToggle}
-                sx={{
-                  borderRadius: 2,
-                  py: 1.1,
-                  color: 'text.secondary',
-                  '&:hover': {
-                    bgcolor: 'rgba(99, 102, 241, 0.12)',
-                    color: 'text.primary',
-                    '& .MuiListItemIcon-root': { color: 'primary.light' },
-                  },
-                }}
-              >
-                <ListItemIcon sx={{ minWidth: 36, color: 'text.secondary' }}>
-                  {item.icon}
-                </ListItemIcon>
-                <ListItemText
-                  primary={item.label}
-                  slotProps={{ primary: { variant: 'body2', fontWeight: 600 } }}
-                />
-              </ListItemButton>
-            </ListItem>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <ListItem key={item.label} disablePadding sx={{ mb: 0.5 }}>
+                <ListItemButton
+                  component="a"
+                  href={item.href}
+                  onClick={handleToggle}
+                  sx={{
+                    borderRadius: 2,
+                    py: 1.1,
+                    bgcolor: isActive ? 'rgba(99, 102, 241, 0.12)' : 'transparent',
+                    color: isActive ? 'text.primary' : 'text.secondary',
+                    '&:hover': {
+                      bgcolor: 'rgba(99, 102, 241, 0.12)',
+                      color: 'text.primary',
+                      '& .MuiListItemIcon-root': { color: 'primary.light' },
+                    },
+                  }}
+                >
+                  <ListItemIcon
+                    sx={{ minWidth: 36, color: isActive ? 'primary.light' : 'text.secondary' }}
+                  >
+                    {item.icon}
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={item.label}
+                    slotProps={{ primary: { variant: 'body2', fontWeight: 600 } }}
+                  />
+                </ListItemButton>
+              </ListItem>
+            );
+          })}
         </List>
 
         <Divider />

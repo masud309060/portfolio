@@ -10,6 +10,7 @@ import Achievements from '../Achievements/Achievements';
 import Skills from '../Skills/Skills';
 import Contact from '../Contact/Contact';
 import Footer from '../Footer/Footer';
+import Reveal from '../common/Reveal';
 
 const Home = () => {
   return (
@@ -24,13 +25,27 @@ const Home = () => {
       <Navbar />
       <Box component="main">
         <Header />
-        <About />
-        <Experience />
-        <CodingProfiles />
-        <Projects />
-        <Achievements />
-        <Skills />
-        <Contact />
+        <Reveal>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Experience />
+        </Reveal>
+        <Reveal>
+          <CodingProfiles />
+        </Reveal>
+        <Reveal>
+          <Projects />
+        </Reveal>
+        <Reveal>
+          <Achievements />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </Box>
       <Footer />
     </Box>

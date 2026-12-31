@@ -1,42 +1,89 @@
-import React from 'react';
-import { Avatar, Box, Button, Chip, Container, Grid, Stack, Typography } from '@mui/material';
+import React, { useState } from 'react';
+import {
+  Avatar,
+  Box,
+  Button,
+  Chip,
+  Container,
+  Grid,
+  Snackbar,
+  Stack,
+  Tooltip,
+  Typography,
+} from '@mui/material';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import DownloadIcon from '@mui/icons-material/Download';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import CheckIcon from '@mui/icons-material/Check';
 import avatar from '../../assets/images/linkedin_image.png';
 import SocialMediaList from '../SocialMediaList/SocialMediaList';
+import useTypewriter from '../../hooks/useTypewriter';
+
+const ROLES = [
+  'Senior Software Engineer',
+  'Full-Stack SaaS Developer',
+  'React & Next.js Specialist',
+  'Node.js & PostgreSQL Engineer',
+];
+
+const EMAIL = 'masud309060@gmail.com';
 
 const Header = () => {
+  const typedRole = useTypewriter(ROLES);
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 25, active: false });
+  const [copied, setCopied] = useState(false);
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setSpotlight({ x, y, active: true });
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {
+      // Fallback ignored if clipboard permission is unavailable
+    }
+  };
+
   return (
     <Box
       id="home"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setSpotlight((prev) => ({ ...prev, active: false }))}
       sx={{
         position: 'relative',
         overflow: 'hidden',
-        pt: { xs: 8, md: 12 },
-        pb: { xs: 8, md: 12 },
-        background:
-          'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent)',
+        pt: { xs: 7, md: 11 },
+        pb: { xs: 7, md: 11 },
+        background: spotlight.active
+          ? `radial-gradient(600px circle at ${spotlight.x}% ${spotlight.y}%, rgba(99, 102, 241, 0.13), transparent 50%), radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.16), transparent)`
+          : 'radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99, 102, 241, 0.16), transparent)',
+        transition: 'background 0.15s ease',
       }}
     >
       <Container maxWidth="lg">
         <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
           <Grid size={{ xs: 12, md: 7 }} sx={{ order: { xs: 2, md: 1 } }}>
             <Stack
-              spacing={3}
+              spacing={2.75}
               sx={{
                 alignItems: { xs: 'center', md: 'flex-start' },
                 textAlign: { xs: 'center', md: 'left' },
               }}
             >
-              <Box>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, justifyContent: { xs: 'center', md: 'flex-start' } }}>
                 <Chip
                   icon={
                     <FiberManualRecordIcon
                       sx={{ fontSize: '10px !important', color: 'secondary.main' }}
                     />
                   }
-                  label="Senior Software Engineer · 5+ Years Experience"
+                  label="5+ Years Experience · Dhaka, BD"
                   variant="outlined"
                   sx={{
                     borderColor: 'rgba(16, 185, 129, 0.35)',
@@ -44,36 +91,93 @@ const Header = () => {
                     color: 'secondary.light',
                   }}
                 />
+                <Tooltip title={copied ? 'Copied!' : 'Copy email address'} arrow>
+                  <Chip
+                    clickable
+                    onClick={handleCopyEmail}
+                    icon={
+                      copied ? (
+                        <CheckIcon sx={{ fontSize: '15px !important', color: 'secondary.light' }} />
+                      ) : (
+                        <ContentCopyIcon sx={{ fontSize: '14px !important' }} />
+                      )
+                    }
+                    label={copied ? 'Copied!' : EMAIL}
+                    variant="outlined"
+                    sx={{
+                      borderColor: 'divider',
+                      bgcolor: 'rgba(255, 255, 255, 0.03)',
+                      color: 'text.secondary',
+                      '&:hover': {
+                        borderColor: 'primary.main',
+                        color: 'text.primary',
+                      },
+                    }}
+                  />
+                </Tooltip>
               </Box>
 
-              <Typography
-                variant="h1"
-                sx={{
-                  fontSize: { xs: '2.5rem', sm: '3.25rem', md: '3.75rem' },
-                  lineHeight: 1.1,
-                }}
-              >
-                Hi, I&apos;m{' '}
-                <Box
-                  component="span"
+              <Box>
+                <Typography
+                  variant="h1"
                   sx={{
-                    background: 'linear-gradient(90deg, #818cf8 0%, #34d399 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
+                    fontSize: { xs: '2.4rem', sm: '3.2rem', md: '3.75rem' },
+                    lineHeight: 1.1,
+                    mb: 1.25,
                   }}
                 >
-                  Md Masud Rana
-                </Box>
-              </Typography>
+                  Hi, I&apos;m{' '}
+                  <Box
+                    component="span"
+                    sx={{
+                      background: 'linear-gradient(90deg, #818cf8 0%, #34d399 100%)',
+                      WebkitBackgroundClip: 'text',
+                      WebkitTextFillColor: 'transparent',
+                    }}
+                  >
+                    Md Masud Rana
+                  </Box>
+                </Typography>
+
+                <Typography
+                  variant="h5"
+                  sx={{
+                    minHeight: { xs: 32, md: 36 },
+                    color: 'text.primary',
+                    fontFamily: '"JetBrains Mono", monospace',
+                    fontSize: { xs: '1.05rem', sm: '1.25rem', md: '1.35rem' },
+                    fontWeight: 500,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                  }}
+                >
+                  {typedRole}
+                  <Box
+                    component="span"
+                    aria-hidden="true"
+                    sx={{
+                      display: 'inline-block',
+                      width: '2px',
+                      height: '1.15em',
+                      bgcolor: 'primary.light',
+                      ml: 0.75,
+                      '@keyframes blink': {
+                        '0%, 49%': { opacity: 1 },
+                        '50%, 100%': { opacity: 0 },
+                      },
+                      animation: 'blink 1s infinite',
+                    }}
+                  />
+                </Typography>
+              </Box>
 
               <Typography
                 variant="body1"
                 color="text.secondary"
-                sx={{ fontSize: { xs: '1.05rem', md: '1.15rem' }, maxWidth: 600, lineHeight: 1.7 }}
+                sx={{ fontSize: { xs: '1rem', md: '1.1rem' }, maxWidth: 600, lineHeight: 1.7 }}
               >
-                I&apos;m a Senior Software Engineer based in Dhaka, specializing in building
-                scalable SaaS and web applications with JavaScript, React, Next.js, Node.js, and
-                PostgreSQL.
+                Specializing in scalable SaaS and web applications with JavaScript, React, Next.js,
+                Node.js, and PostgreSQL—backed by strong algorithmic problem-solving foundations.
               </Typography>
 
               <Stack
@@ -106,7 +210,7 @@ const Header = () => {
                 </Button>
               </Stack>
 
-              <Box sx={{ pt: 1 }}>
+              <Box sx={{ pt: 0.5 }}>
                 <SocialMediaList />
               </Box>
             </Stack>
@@ -122,7 +226,9 @@ const Header = () => {
                 p: 1,
                 borderRadius: '28px',
                 background:
-                  'linear-gradient(135deg, rgba(99, 102, 241, 0.4), rgba(16, 185, 129, 0.2))',
+                  'linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(16, 185, 129, 0.25))',
+                transition: 'transform 0.3s ease',
+                '&:hover': { transform: 'translateY(-4px)' },
               }}
             >
               <Avatar
@@ -140,6 +246,14 @@ const Header = () => {
           </Grid>
         </Grid>
       </Container>
+
+      <Snackbar
+        open={copied}
+        autoHideDuration={2200}
+        onClose={() => setCopied(false)}
+        message="Email copied to clipboard"
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      />
     </Box>
   );
 };
