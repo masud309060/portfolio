@@ -79,7 +79,7 @@ const Achievements = () => {
 
         <Grid container spacing={3}>
           {achievements.map((item) => (
-            <Grid item xs={12} sm={6} md={4} key={item.title}>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={item.title}>
               <Card
                 sx={{
                   height: '100%',
@@ -125,7 +125,11 @@ const Achievements = () => {
                 )}
 
                 <CardContent sx={{ flexGrow: 1, p: 3 }}>
-                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1.5}>
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}
+                  >
                     <Chip
                       icon={<WorkspacePremiumIcon fontSize="small" />}
                       label={item.type}

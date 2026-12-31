@@ -36,7 +36,13 @@ export const socialLinks = [
 
 const SocialMediaList = () => {
   return (
-    <Stack direction="row" spacing={1.25} flexWrap="wrap" useFlexGap>
+    <Stack
+      direction="row"
+      spacing={1.25}
+      flexWrap="wrap"
+      useFlexGap
+      sx={{ justifyContent: { xs: 'center', md: 'flex-start' } }}
+    >
       {socialLinks.map((item) => (
         <Tooltip key={item.name} title={item.name} arrow>
           <IconButton

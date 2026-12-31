@@ -20,9 +20,15 @@ const Header = () => {
       }}
     >
       <Container maxWidth="lg">
-        <Grid container spacing={6} alignItems="center">
-          <Grid item xs={12} md={7}>
-            <Stack spacing={3}>
+        <Grid container spacing={{ xs: 4, md: 6 }} sx={{ alignItems: 'center' }}>
+          <Grid size={{ xs: 12, md: 7 }} sx={{ order: { xs: 2, md: 1 } }}>
+            <Stack
+              spacing={3}
+              sx={{
+                alignItems: { xs: 'center', md: 'flex-start' },
+                textAlign: { xs: 'center', md: 'left' },
+              }}
+            >
               <Box>
                 <Chip
                   icon={
@@ -70,7 +76,11 @@ const Header = () => {
                 PostgreSQL.
               </Typography>
 
-              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
+              <Stack
+                direction={{ xs: 'column', sm: 'row' }}
+                spacing={2}
+                sx={{ width: { xs: '100%', sm: 'auto' } }}
+              >
                 <Button
                   href="#projects"
                   variant="contained"
@@ -102,7 +112,10 @@ const Header = () => {
             </Stack>
           </Grid>
 
-          <Grid item xs={12} md={5} sx={{ display: 'flex', justifyContent: 'center' }}>
+          <Grid
+            size={{ xs: 12, md: 5 }}
+            sx={{ display: 'flex', justifyContent: 'center', order: { xs: 1, md: 2 } }}
+          >
             <Box
               sx={{
                 position: 'relative',
@@ -117,8 +130,8 @@ const Header = () => {
                 alt="Md Masud Rana"
                 variant="rounded"
                 sx={{
-                  width: { xs: 240, sm: 290, md: 320 },
-                  height: { xs: 240, sm: 290, md: 320 },
+                  width: { xs: 190, sm: 260, md: 320 },
+                  height: { xs: 190, sm: 260, md: 320 },
                   borderRadius: '24px',
                   bgcolor: 'background.paper',
                 }}

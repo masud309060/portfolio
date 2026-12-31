@@ -51,7 +51,7 @@ const education = [
   {
     degree: 'Bachelor of Science in Mathematics',
     institution: 'Government Titumir College',
-    period: 'Jan 2019 – Dec 2020',
+    period: 'Jan 2019 – Dec 2021',
   },
 ];
 
@@ -83,7 +83,7 @@ const Experience = () => {
         </Stack>
 
         <Grid container spacing={4}>
-          <Grid item xs={12} md={8}>
+          <Grid size={{ xs: 12, md: 8 }}>
             <Stack spacing={2.5}>
               {experiences.map((exp) => (
                 <Card
@@ -96,12 +96,14 @@ const Experience = () => {
                   <CardContent sx={{ p: 3 }}>
                     <Stack
                       direction={{ xs: 'column', sm: 'row' }}
-                      justifyContent="space-between"
-                      alignItems={{ xs: 'flex-start', sm: 'center' }}
                       spacing={1}
-                      mb={1}
+                      sx={{
+                        justifyContent: 'space-between',
+                        alignItems: { xs: 'flex-start', sm: 'center' },
+                        mb: 1,
+                      }}
                     >
-                      <Stack direction="row" spacing={1.25} alignItems="center">
+                      <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center' }}>
                         <WorkIcon fontSize="small" color="primary" />
                         <Typography variant="h6">{exp.role}</Typography>
                       </Stack>
@@ -149,7 +151,7 @@ const Experience = () => {
             </Stack>
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Stack spacing={2.5}>
               <Typography variant="h6" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                 <SchoolOutlinedIcon color="secondary" /> Education

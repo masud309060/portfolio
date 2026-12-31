@@ -52,9 +52,8 @@ const Navbar = () => {
               component="a"
               href="#home"
               direction="row"
-              alignItems="center"
               spacing={1}
-              sx={{ textDecoration: 'none', color: 'text.primary' }}
+              sx={{ alignItems: 'center', textDecoration: 'none', color: 'text.primary' }}
             >
               <Box
                 sx={{
@@ -77,8 +76,7 @@ const Navbar = () => {
             <Stack
               direction="row"
               spacing={1}
-              alignItems="center"
-              sx={{ display: { xs: 'none', md: 'flex' } }}
+              sx={{ alignItems: 'center', display: { xs: 'none', md: 'flex' } }}
             >
               {navItems.map((item) => (
                 <Button

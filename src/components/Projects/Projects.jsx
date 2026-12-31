@@ -31,7 +31,7 @@ const Projects = () => {
 
         <Grid container spacing={3}>
           {projects.map((item) => (
-            <Grid item xs={12} sm={6} md={4} key={item.name}>
+            <Grid size={{ xs: 12, sm: 6, md: 4 }} key={item.name}>
               <ProjectItem project={item} />
             </Grid>
           ))}

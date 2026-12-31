@@ -65,9 +65,15 @@ const Contact = () => {
       }}
     >
       <Container maxWidth="lg">
-        <Grid container spacing={5} alignItems="center">
-          <Grid item xs={12} md={5}>
-            <Stack spacing={2.5}>
+        <Grid container spacing={{ xs: 4, md: 5 }} sx={{ alignItems: 'center' }}>
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Stack
+              spacing={2.5}
+              sx={{
+                alignItems: { xs: 'center', md: 'flex-start' },
+                textAlign: { xs: 'center', md: 'left' },
+              }}
+            >
               <Typography
                 variant="overline"
                 sx={{ color: 'primary.light', fontWeight: 700, letterSpacing: 1.5 }}
@@ -88,7 +94,7 @@ const Contact = () => {
             </Stack>
           </Grid>
 
-          <Grid item xs={12} md={7}>
+          <Grid size={{ xs: 12, md: 7 }}>
             <Card>
               <CardContent sx={{ p: { xs: 3, md: 4 } }}>
                 <Box component="form" ref={formRef} onSubmit={handleSubmit} noValidate>

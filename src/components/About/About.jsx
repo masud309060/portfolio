@@ -56,7 +56,7 @@ const About = () => {
 
         <Grid container spacing={3}>
           {highlights.map((item) => (
-            <Grid item xs={12} md={4} key={item.title}>
+            <Grid size={{ xs: 12, md: 4 }} key={item.title}>
               <Card
                 sx={{
                   height: '100%',

@@ -59,7 +59,7 @@ const Skills = () => {
 
         <Grid container spacing={3}>
           {skillGroups.map((group) => (
-            <Grid item xs={12} md={4} key={group.title}>
+            <Grid size={{ xs: 12, md: 4 }} key={group.title}>
               <Card sx={{ height: '100%' }}>
                 <CardContent sx={{ p: 3 }}>
                   <Typography variant="h6" gutterBottom sx={{ mb: 2 }}>

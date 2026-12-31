@@ -101,7 +101,7 @@ const CodingProfiles = () => {
 
         <Grid container spacing={3}>
           {profiles.map((profile) => (
-            <Grid item xs={12} sm={6} md={3} key={profile.platform}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }} key={profile.platform}>
               <Card
                 sx={{
                   height: '100%',
@@ -116,7 +116,11 @@ const CodingProfiles = () => {
                 }}
               >
                 <CardContent sx={{ p: 3 }}>
-                  <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+                  <Stack
+                    direction="row"
+                    spacing={1.5}
+                    sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 2 }}
+                  >
                     <Box
                       sx={{
                         width: 42,
