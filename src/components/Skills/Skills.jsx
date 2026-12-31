@@ -3,26 +3,33 @@ import { Box, Card, CardContent, Chip, Container, Grid, Stack, Typography } from
 
 const skillGroups = [
   {
-    title: 'Frontend & UI',
+    title: 'Frontend & Architecture',
     items: [
       'JavaScript (ES6+)',
       'TypeScript',
       'React',
-      'Redux',
       'Next.js',
+      'Redux',
+      'Micro-frontends',
       'Material UI',
-      'Bootstrap',
-      'SASS / CSS3',
-      'HTML5',
+      'HTML5 / CSS3',
     ],
   },
   {
     title: 'Backend & Databases',
-    items: ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'Mongoose', 'MySQL', 'Firebase'],
+    items: [
+      'Node.js',
+      'Express.js',
+      'PostgreSQL',
+      'MongoDB',
+      'REST APIs',
+      'Authentication Systems',
+      'Firebase',
+    ],
   },
   {
-    title: 'Tools & Workflow',
-    items: ['Git', 'GitHub', 'VS Code', 'Chrome DevTools', 'Netlify', 'Figma', 'Photoshop'],
+    title: 'Tools & Engineering',
+    items: ['Git', 'GitHub', 'VS Code', 'Chrome DevTools', 'Netlify', 'Figma', 'SaaS Delivery'],
   },
 ];
 

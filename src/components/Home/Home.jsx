@@ -3,6 +3,7 @@ import { Box } from '@mui/material';
 import Navbar from '../Navbar/Navbar';
 import Header from '../Header/Header';
 import About from '../About/About';
+import Experience from '../Experience/Experience';
 import CodingProfiles from '../CodingProfiles/CodingProfiles';
 import Projects from '../Projects/Projects';
 import Achievements from '../Achievements/Achievements';
@@ -24,6 +25,7 @@ const Home = () => {
       <Box component="main">
         <Header />
         <About />
+        <Experience />
         <CodingProfiles />
         <Projects />
         <Achievements />

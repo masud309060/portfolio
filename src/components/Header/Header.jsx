@@ -30,7 +30,7 @@ const Header = () => {
                       sx={{ fontSize: '10px !important', color: 'secondary.main' }}
                     />
                   }
-                  label="Full-Stack Developer & Problem Solver"
+                  label="Senior Software Engineer · 5+ Years Experience"
                   variant="outlined"
                   sx={{
                     borderColor: 'rgba(16, 185, 129, 0.35)',
@@ -65,8 +65,9 @@ const Header = () => {
                 color="text.secondary"
                 sx={{ fontSize: { xs: '1.05rem', md: '1.15rem' }, maxWidth: 600, lineHeight: 1.7 }}
               >
-                I build fast, scalable full-stack web applications with React, Node.js, and modern
-                TypeScript/JavaScript, backed by strong algorithmic problem-solving foundations.
+                I&apos;m a Senior Software Engineer based in Dhaka, specializing in building
+                scalable SaaS and web applications with JavaScript, React, Next.js, Node.js, and
+                PostgreSQL.
               </Typography>
 
               <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

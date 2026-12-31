@@ -21,6 +21,7 @@ import CodeIcon from '@mui/icons-material/Code';
 
 const navItems = [
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Coding', href: '#coding' },
   { label: 'Projects', href: '#projects' },
   { label: 'Achievements', href: '#achievements' },

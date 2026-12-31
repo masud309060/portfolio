@@ -9,7 +9,7 @@ const highlights = [
     icon: <LayersIcon color="primary" />,
     title: 'Full-Stack Architecture',
     description:
-      'End-to-end web apps using React, Redux, Node.js, Express, MongoDB, and Firebase with clean state management.',
+      'End-to-end web apps, micro-frontends, REST APIs, and authentication systems using React, Next.js, Node.js, Express.js, and PostgreSQL.',
   },
   {
     icon: <PsychologyIcon color="secondary" />,
@@ -47,9 +47,10 @@ const About = () => {
             Building reliable web products with strong problem-solving fundamentals.
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ lineHeight: 1.75 }}>
-            I&apos;m a full-stack web developer passionate about designing and shipping responsive,
-            user-friendly software. Combining hands-on MERN stack experience with regular
-            competitive programming helps me write maintainable, efficient code from UI to database.
+            I&apos;m a Senior Software Engineer specializing in building scalable, reliable, and
+            user-focused web applications. My core expertise spans JavaScript, React, Next.js,
+            Node.js, Express.js, and PostgreSQL—with hands-on experience in micro-frontends, REST
+            APIs, and authentication systems.
           </Typography>
         </Stack>
 
