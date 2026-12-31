@@ -3,7 +3,7 @@ import { Avatar, Box, Button, Chip, Container, Grid, Stack, Typography } from '@
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import DownloadIcon from '@mui/icons-material/Download';
 import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord';
-import avatar from '../../images/images/js-img-my.jpg';
+import avatar from '../../assets/images/js-img-my.jpg';
 import SocialMediaList from '../SocialMediaList/SocialMediaList';
 
 const Header = () => {

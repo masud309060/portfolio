@@ -5,6 +5,7 @@ import Header from '../Header/Header';
 import About from '../About/About';
 import CodingProfiles from '../CodingProfiles/CodingProfiles';
 import Projects from '../Projects/Projects';
+import Achievements from '../Achievements/Achievements';
 import Skills from '../Skills/Skills';
 import Contact from '../Contact/Contact';
 import Footer from '../Footer/Footer';
@@ -25,6 +26,7 @@ const Home = () => {
         <About />
         <CodingProfiles />
         <Projects />
+        <Achievements />
         <Skills />
         <Contact />
       </Box>
