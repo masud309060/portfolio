@@ -9,12 +9,12 @@
       "technology": ["React", "Redux", "Firebase", "Node.js", "Express", "MongoDB"]
     },
     {
-      "name": "Amazon Clone",
+      "name": "Ama Shop Online",
       "img": "/images/amazon.jpg",
-      "website": "https://clone-a6531.web.app/",
+      "website": "https://shop-store-masud.web.app/",
       "github": "https://github.com/masud309060/amazon_clone",
-      "description": "Mini e-commerce platform featuring basket management, Stripe checkout integration, order history, and Firebase auth.",
-      "technology": ["React", "Stripe", "Material UI", "Firebase", "Node.js", "MongoDB"]
+      "description": "Full-stack e-commerce platform featuring an interactive product catalog, basket quantity controls, Stripe checkout, order history, and Firebase auth.",
+      "technology": ["React", "Vite", "Stripe", "Material UI", "Firebase", "Express", "MongoDB"]
     },
     {
       "name": "Creative Agency",
